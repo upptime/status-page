@@ -2,11 +2,13 @@
   import Nav from "../components/Nav.svelte";
   import config from "../data/config.json";
   import snarkdown from "snarkdown";
+  import { getStylesheetBase } from "../utils/stylesheet-path";
   export let segment;
 
   const statusWebsite = config["status-website"] || {};
   const faviconBaseUrl = (statusWebsite.baseUrl || "").replace(/\/$/, "");
   const defaultPngFavicon = `${faviconBaseUrl}/logo-192.png`;
+  const stylesheetBase = getStylesheetBase(config.path, statusWebsite.cname);
 </script>
 
 <svelte:head>
@@ -18,7 +20,7 @@
   {:else if (config["status-website"] || {}).theme}
     <link
       rel="stylesheet"
-      href={`${config.path}/themes/${config["status-website"].theme}.css`}
+      href={`${stylesheetBase}/themes/${config["status-website"].theme}.css`}
     />
   {:else}
     <!-- https://caniuse.com/prefers-color-scheme -->
@@ -36,16 +38,16 @@
     </script>
     <link
       rel="stylesheet"
-      href={`${config.path}/themes/light.css`}
+      href={`${stylesheetBase}/themes/light.css`}
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="stylesheet"
-      href={`${config.path}/themes/dark.css`}
+      href={`${stylesheetBase}/themes/dark.css`}
       media="(prefers-color-scheme: dark)"
     />
   {/if}
-  <link rel="stylesheet" href={`${config.path}/global.css`} />
+  <link rel="stylesheet" href={`${stylesheetBase}/global.css`} />
   <link
     rel="icon"
     type="image/svg"
